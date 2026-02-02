@@ -2,19 +2,20 @@
   "name": "La Leyenda Okiri - Hoja de Personaje",
   "short_name": "Okiri",
   "description": "Hoja de personaje digital para La Leyenda Okiri",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4e4c1",
   "theme_color": "#1a1a1a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
