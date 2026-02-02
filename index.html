@@ -1,441 +1,713 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
     <title>La Leyenda Okiri - Hoja de Personaje</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1a1a1a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <header class="header">
-        <h1>La Leyenda Okiri</h1>
+      <h1>La Leyenda Okiri</h1>
     </header>
 
     <!-- Top bar with stats and options -->
     <div class="top-bar">
-        <div class="stat-pair">
-            <div class="mini-stat">
-                <span class="mini-label">VIDA <span class="mini-max">(máx 40)</span></span>
-                <input type="number" id="vida" data-field="vida" data-max="40" min="0">
-            </div>
-            <div class="mini-stat actual">
-                <span class="mini-label">ACT</span>
-                <input type="number" id="vidaActual" data-field="vidaActual" data-max="40" min="0">
-            </div>
+      <div class="stat-pair">
+        <span class="stat-title"
+          >VIDA <span class="stat-max">(máx 40)</span></span
+        >
+        <div class="stat-inputs">
+          <input
+            type="number"
+            id="vidaActual"
+            data-field="vidaActual"
+            data-max="40"
+            min="0"
+            title="Vida actual"
+          />
+          <span class="stat-separator">/</span>
+          <input
+            type="number"
+            id="vida"
+            data-field="vida"
+            data-max="40"
+            min="0"
+            title="Vida máxima"
+          />
         </div>
-        <div class="stat-pair">
-            <div class="mini-stat">
-                <span class="mini-label">PODER <span class="mini-max">(máx 10)</span></span>
-                <input type="number" id="poder" data-field="poder" data-max="10" min="0">
-            </div>
-            <div class="mini-stat actual">
-                <span class="mini-label">ACT</span>
-                <input type="number" id="poderActual" data-field="poderActual" data-max="10" min="0">
-            </div>
+      </div>
+      <div class="stat-pair">
+        <span class="stat-title"
+          >PODER <span class="stat-max">(máx 10)</span></span
+        >
+        <div class="stat-inputs">
+          <input
+            type="number"
+            id="poderActual"
+            data-field="poderActual"
+            data-max="10"
+            min="0"
+            title="Poder actual"
+          />
+          <span class="stat-separator">/</span>
+          <input
+            type="number"
+            id="poder"
+            data-field="poder"
+            data-max="10"
+            min="0"
+            title="Poder máximo"
+          />
         </div>
-        <div class="dice-roller" onclick="rollDice()">
-            <span class="dice-label">1D10</span>
-            <span class="dice-result" id="diceResult">-</span>
-            <span class="dice-history" id="diceHistory"></span>
+      </div>
+      <div class="dice-roller" onclick="rollDice()">
+        <span class="dice-label">1D10</span>
+        <span class="dice-result" id="diceResult">-</span>
+        <span class="dice-history" id="diceHistory"></span>
+      </div>
+      <div class="actions-menu">
+        <button class="btn-options" onclick="toggleMenu()">⚙️</button>
+        <div class="actions-dropdown" id="actionsDropdown">
+          <button
+            class="btn"
+            onclick="
+              saveCharacter();
+              toggleMenu();
+            "
+          >
+            💾 Guardar
+          </button>
+          <button
+            class="btn"
+            onclick="
+              exportCharacter();
+              toggleMenu();
+            "
+          >
+            📤 Exportar
+          </button>
+          <button
+            class="btn"
+            onclick="document.getElementById('importInput').click()"
+          >
+            📥 Importar
+          </button>
+          <button class="btn btn-danger" onclick="resetCharacter()">
+            🗑️ Reiniciar
+          </button>
         </div>
-        <div class="actions-menu">
-            <button class="btn-options" onclick="toggleMenu()">⚙️</button>
-            <div class="actions-dropdown" id="actionsDropdown">
-                <button class="btn" onclick="saveCharacter(); toggleMenu();">💾 Guardar</button>
-                <button class="btn" onclick="exportCharacter(); toggleMenu();">📤 Exportar</button>
-                <button class="btn" onclick="document.getElementById('importInput').click()">📥 Importar</button>
-                <button class="btn btn-danger" onclick="resetCharacter()">🗑️ Reiniciar</button>
-            </div>
-            <input type="file" id="importInput" class="hidden-input" accept=".json" onchange="importCharacter(event)">
-        </div>
+        <input
+          type="file"
+          id="importInput"
+          class="hidden-input"
+          accept=".json"
+          onchange="importCharacter(event)"
+        />
+      </div>
     </div>
 
     <nav class="tabs">
-        <button class="tab-btn active" data-tab="principal">Principal</button>
-        <button class="tab-btn" data-tab="combate">Combate</button>
-        <button class="tab-btn" data-tab="hechizos">Hechizos</button>
-        <button class="tab-btn" data-tab="inventario">Inventario</button>
-        <button class="tab-btn" data-tab="extra">Extra</button>
+      <button class="tab-btn active" data-tab="principal">Principal</button>
+      <button class="tab-btn" data-tab="combate">Combate</button>
+      <button class="tab-btn" data-tab="hechizos">Hechizos</button>
+      <button class="tab-btn" data-tab="inventario">Inventario</button>
+      <button class="tab-btn" data-tab="extra">Extra</button>
     </nav>
 
     <!-- TAB: Principal -->
     <div id="principal" class="tab-content active">
-        <!-- General -->
-        <section class="section">
-            <div class="section-title">GENERAL</div>
-            <div class="section-content">
-                <div class="general-grid">
-                    <div class="row full-width">
-                        <label>Raza:</label>
-                        <input type="text" id="raza" data-field="raza">
-                    </div>
-                    <div class="row">
-                        <label>Altura:</label>
-                        <input type="text" id="altura" data-field="altura">
-                    </div>
-                    <div class="row">
-                        <label>Peso:</label>
-                        <input type="text" id="peso" data-field="peso">
-                    </div>
-                    <div class="row">
-                        <label>Nivel:</label>
-                        <input type="text" id="nivel" data-field="nivel">
-                    </div>
-                    <div class="row">
-                        <label>Experiencia:</label>
-                        <input type="text" id="experiencia" data-field="experiencia">
-                    </div>
-                </div>
+      <!-- General -->
+      <section class="section">
+        <div class="section-title">GENERAL</div>
+        <div class="section-content">
+          <div class="general-grid">
+            <div class="row full-width">
+              <label>Raza:</label>
+              <input type="text" id="raza" data-field="raza" />
             </div>
-        </section>
-
-        <!-- Alineación -->
-        <div class="alignment-container">
-            <div class="alignment-title">ALINEACIÓN</div>
-            <div class="alignment-scale">
-                <label><input type="radio" name="alineacion" value="-5" data-field="alineacion"><span>-5</span></label>
-                <label><input type="radio" name="alineacion" value="-4" data-field="alineacion"><span>-4</span></label>
-                <label><input type="radio" name="alineacion" value="-3" data-field="alineacion"><span>-3</span></label>
-                <label><input type="radio" name="alineacion" value="-2" data-field="alineacion"><span>-2</span></label>
-                <label><input type="radio" name="alineacion" value="-1" data-field="alineacion"><span>-1</span></label>
-                <label><input type="radio" name="alineacion" value="0" data-field="alineacion" checked><span>0</span></label>
-                <label><input type="radio" name="alineacion" value="+1" data-field="alineacion"><span>+1</span></label>
-                <label><input type="radio" name="alineacion" value="+2" data-field="alineacion"><span>+2</span></label>
-                <label><input type="radio" name="alineacion" value="+3" data-field="alineacion"><span>+3</span></label>
-                <label><input type="radio" name="alineacion" value="+4" data-field="alineacion"><span>+4</span></label>
-                <label><input type="radio" name="alineacion" value="+5" data-field="alineacion"><span>+5</span></label>
+            <div class="row">
+              <label>Altura:</label>
+              <input type="text" id="altura" data-field="altura" />
             </div>
+            <div class="row">
+              <label>Peso:</label>
+              <input type="text" id="peso" data-field="peso" />
+            </div>
+            <div class="row">
+              <label>Nivel:</label>
+              <input type="text" id="nivel" data-field="nivel" />
+            </div>
+            <div class="row">
+              <label>Experiencia:</label>
+              <input type="text" id="experiencia" data-field="experiencia" />
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- Atributos -->
-        <section class="section" style="margin-top: 1rem;">
-            <div class="section-title">ATRIBUTOS</div>
-            <div class="section-content">
-                <div class="attributes-table">
-                    <div class="attr-row">
-                        <div></div>
-                        <div class="attr-header">Base<br><small>(máx. +2)</small></div>
-                        <div class="attr-header">Extra</div>
-                        <div class="attr-header">TOTAL</div>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">FUE<span class="attr-sub">(Espacios)</span></div>
-                        <input type="number" data-field="fueBase">
-                        <input type="number" data-field="fueExtra">
-                        <input type="number" data-field="fueTotal" readonly>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">AGI</div>
-                        <input type="number" data-field="agiBase">
-                        <input type="number" data-field="agiExtra">
-                        <input type="number" data-field="agiTotal" readonly>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">DES</div>
-                        <input type="number" data-field="desBase">
-                        <input type="number" data-field="desExtra">
-                        <input type="number" data-field="desTotal" readonly>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">INT<span class="attr-sub">(PP)</span></div>
-                        <input type="number" data-field="intBase">
-                        <input type="number" data-field="intExtra">
-                        <input type="number" data-field="intTotal" readonly>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">VOL</div>
-                        <input type="number" data-field="volBase">
-                        <input type="number" data-field="volExtra">
-                        <input type="number" data-field="volTotal" readonly>
-                    </div>
-                    <div class="attr-row">
-                        <div class="attr-name">CON<span class="attr-sub">(PV)</span></div>
-                        <input type="number" data-field="conBase">
-                        <input type="number" data-field="conExtra">
-                        <input type="number" data-field="conTotal" readonly>
-                    </div>
-                </div>
+      <!-- Alineación -->
+      <div class="alignment-container">
+        <div class="alignment-title">ALINEACIÓN</div>
+        <div class="alignment-scale">
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="-5"
+              data-field="alineacion"
+            /><span>-5</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="-4"
+              data-field="alineacion"
+            /><span>-4</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="-3"
+              data-field="alineacion"
+            /><span>-3</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="-2"
+              data-field="alineacion"
+            /><span>-2</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="-1"
+              data-field="alineacion"
+            /><span>-1</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="0"
+              data-field="alineacion"
+              checked
+            /><span>0</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="+1"
+              data-field="alineacion"
+            /><span>+1</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="+2"
+              data-field="alineacion"
+            /><span>+2</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="+3"
+              data-field="alineacion"
+            /><span>+3</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="+4"
+              data-field="alineacion"
+            /><span>+4</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="alineacion"
+              value="+5"
+              data-field="alineacion"
+            /><span>+5</span></label
+          >
+        </div>
+      </div>
+
+      <!-- Atributos -->
+      <section class="section" style="margin-top: 1rem">
+        <div class="section-title">ATRIBUTOS</div>
+        <div class="section-content">
+          <div class="attributes-table">
+            <div class="attr-row">
+              <div></div>
+              <div class="attr-header">Base<br /><small>(máx. +2)</small></div>
+              <div class="attr-header">Extra</div>
+              <div class="attr-header">TOTAL</div>
             </div>
-        </section>
+            <div class="attr-row">
+              <div class="attr-name">
+                FUE<span class="attr-sub">(Espacios)</span>
+              </div>
+              <input type="number" data-field="fueBase" />
+              <input type="number" data-field="fueExtra" />
+              <input type="number" data-field="fueTotal" readonly />
+            </div>
+            <div class="attr-row">
+              <div class="attr-name">AGI</div>
+              <input type="number" data-field="agiBase" />
+              <input type="number" data-field="agiExtra" />
+              <input type="number" data-field="agiTotal" readonly />
+            </div>
+            <div class="attr-row">
+              <div class="attr-name">DES</div>
+              <input type="number" data-field="desBase" />
+              <input type="number" data-field="desExtra" />
+              <input type="number" data-field="desTotal" readonly />
+            </div>
+            <div class="attr-row">
+              <div class="attr-name">INT<span class="attr-sub">(PP)</span></div>
+              <input type="number" data-field="intBase" />
+              <input type="number" data-field="intExtra" />
+              <input type="number" data-field="intTotal" readonly />
+            </div>
+            <div class="attr-row">
+              <div class="attr-name">VOL</div>
+              <input type="number" data-field="volBase" />
+              <input type="number" data-field="volExtra" />
+              <input type="number" data-field="volTotal" readonly />
+            </div>
+            <div class="attr-row">
+              <div class="attr-name">CON<span class="attr-sub">(PV)</span></div>
+              <input type="number" data-field="conBase" />
+              <input type="number" data-field="conExtra" />
+              <input type="number" data-field="conTotal" readonly />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- TAB: Combate -->
     <div id="combate" class="tab-content">
-        <!-- Localización -->
-        <section class="section">
-            <div class="section-title">LOCALIZACIÓN</div>
-            <div class="section-content">
-                <div class="location-zones">
-                    <!-- Cabeza -->
-                    <div class="body-zone">
-                        <div class="zone-header">
-                            <span class="zone-num">6+</span>
-                            <span class="zone-name">Cabeza</span>
-                            <span class="zone-dmg">(Daño +2)</span>
-                        </div>
-                        <div class="zone-armor">
-                            <div class="armor-item">
-                                <input type="checkbox" id="cascoLigero" data-field="cascoLigero">
-                                <label for="cascoLigero">Casco ligero <span class="armor-stats">(Daño -1)</span></label>
-                            </div>
-                            <div class="armor-item">
-                                <input type="checkbox" id="yelmo" data-field="yelmo">
-                                <label for="yelmo">Yelmo <span class="armor-stats">(Daño -2; INT -1)</span></label>
-                            </div>
-                            <div class="armor-item armor-other">
-                                <label>Otro:</label>
-                                <input type="text" data-field="otroCabeza">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Torso -->
-                    <div class="body-zone">
-                        <div class="zone-header">
-                            <span class="zone-num">3-5</span>
-                            <span class="zone-name">Torso</span>
-                            <span class="zone-dmg">(Daño +1)</span>
-                        </div>
-                        <div class="zone-armor">
-                            <div class="armor-item">
-                                <input type="checkbox" id="armaduraLigera" data-field="armaduraLigera">
-                                <label for="armaduraLigera">Armadura ligera <span class="armor-stats">(Daño -1)</span></label>
-                            </div>
-                            <div class="armor-item">
-                                <input type="checkbox" id="armaduraMedia" data-field="armaduraMedia">
-                                <label for="armaduraMedia">Armadura media <span class="armor-stats">(Daño -2; AGI -1)</span></label>
-                            </div>
-                            <div class="armor-item">
-                                <input type="checkbox" id="armaduraPesada" data-field="armaduraPesada">
-                                <label for="armaduraPesada">Armadura pesada <span class="armor-stats">(Daño -3; AGI -2)</span></label>
-                            </div>
-                            <div class="armor-item armor-other">
-                                <label>Otro:</label>
-                                <input type="text" data-field="otroTorso">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Piernas -->
-                    <div class="body-zone">
-                        <div class="zone-header">
-                            <span class="zone-num">2</span>
-                            <span class="zone-name">Piernas</span>
-                            <span class="zone-dmg">(Daño +0)</span>
-                        </div>
-                        <div class="zone-armor">
-                            <div class="armor-item">
-                                <input type="checkbox" id="grebas" data-field="grebas">
-                                <label for="grebas">Grebas <span class="armor-stats">(Daño -1)</span></label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Brazos -->
-                    <div class="body-zone">
-                        <div class="zone-header">
-                            <span class="zone-num">1</span>
-                            <span class="zone-name">Brazos</span>
-                            <span class="zone-dmg">(Daño +0)</span>
-                        </div>
-                        <div class="zone-armor">
-                            <div class="armor-item">
-                                <input type="checkbox" id="brazales" data-field="brazales">
-                                <label for="brazales">Brazales <span class="armor-stats">(Daño -1)</span></label>
-                            </div>
-                        </div>
-                    </div>
+      <!-- Localización -->
+      <section class="section">
+        <div class="section-title">LOCALIZACIÓN</div>
+        <div class="section-content">
+          <div class="location-zones">
+            <!-- Cabeza -->
+            <div class="body-zone">
+              <div class="zone-header">
+                <span class="zone-num">6+</span>
+                <span class="zone-name">Cabeza</span>
+                <span class="zone-dmg">(Daño +2)</span>
+              </div>
+              <div class="zone-armor">
+                <div class="armor-item">
+                  <input
+                    type="checkbox"
+                    id="cascoLigero"
+                    data-field="cascoLigero"
+                  />
+                  <label for="cascoLigero"
+                    >Casco ligero
+                    <span class="armor-stats">(Daño -1)</span></label
+                  >
                 </div>
+                <div class="armor-item">
+                  <input type="checkbox" id="yelmo" data-field="yelmo" />
+                  <label for="yelmo"
+                    >Yelmo
+                    <span class="armor-stats">(Daño -2; INT -1)</span></label
+                  >
+                </div>
+                <div class="armor-item armor-other">
+                  <label>Otro:</label>
+                  <input type="text" data-field="otroCabeza" />
+                </div>
+              </div>
             </div>
-        </section>
 
-        <!-- Armas -->
-        <section class="section">
-            <div class="section-title">ARMAS</div>
-            <div class="section-content">
-                <div class="weapons-grid">
-                    <div class="weapon-category">
-                        <h4>Mano dominante</h4>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="sinArmas">
-                            <label>Sin armas<span class="weapon-stats">CON; TC +0; Daño +1</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="cuchillo">
-                            <label>Cuchillo<span class="weapon-stats">AGI; TC +2; Daño +4</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="daga">
-                            <label>Daga<span class="weapon-stats">AGI; TC +3; Daño +4</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="espadaCorta">
-                            <label>Espada corta / Maza<span class="weapon-stats">DES; TC +3; Daño +5</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="espada">
-                            <label>Espada / Cimitarra<span class="weapon-stats">DES; TC +3; Daño +6</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="hacha">
-                            <label>Hacha<span class="weapon-stats">DES; TC +2; Daño +6</span></label>
-                        </div>
-                    </div>
-                    <div class="weapon-category">
-                        <h4>Ambas manos</h4>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="espadon">
-                            <label>Espadón<span class="weapon-stats">FUE; TC +2; Daño +8</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="hachaDoble">
-                            <label>Hacha doble filo<span class="weapon-stats">FUE; TC +2; Daño +8</span></label>
-                        </div>
-                    </div>
-                    <div class="weapon-category">
-                        <h4>Mano no dominante</h4>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="escudoLigero">
-                            <label>Escudo ligero<span class="weapon-stats">TC -1; Localiz. -2</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="escudoPesado">
-                            <label>Escudo pesado<span class="weapon-stats">TC -2; Localiz. -3</span></label>
-                        </div>
-                        <div class="weapon-item">
-                            <input type="checkbox" data-field="antorcha">
-                            <label>Antorcha</label>
-                        </div>
-                    </div>
+            <!-- Torso -->
+            <div class="body-zone">
+              <div class="zone-header">
+                <span class="zone-num">3-5</span>
+                <span class="zone-name">Torso</span>
+                <span class="zone-dmg">(Daño +1)</span>
+              </div>
+              <div class="zone-armor">
+                <div class="armor-item">
+                  <input
+                    type="checkbox"
+                    id="armaduraLigera"
+                    data-field="armaduraLigera"
+                  />
+                  <label for="armaduraLigera"
+                    >Armadura ligera
+                    <span class="armor-stats">(Daño -1)</span></label
+                  >
                 </div>
+                <div class="armor-item">
+                  <input
+                    type="checkbox"
+                    id="armaduraMedia"
+                    data-field="armaduraMedia"
+                  />
+                  <label for="armaduraMedia"
+                    >Armadura media
+                    <span class="armor-stats">(Daño -2; AGI -1)</span></label
+                  >
+                </div>
+                <div class="armor-item">
+                  <input
+                    type="checkbox"
+                    id="armaduraPesada"
+                    data-field="armaduraPesada"
+                  />
+                  <label for="armaduraPesada"
+                    >Armadura pesada
+                    <span class="armor-stats">(Daño -3; AGI -2)</span></label
+                  >
+                </div>
+                <div class="armor-item armor-other">
+                  <label>Otro:</label>
+                  <input type="text" data-field="otroTorso" />
+                </div>
+              </div>
             </div>
-        </section>
 
-        <!-- Puntos de Combate -->
-        <section class="section">
-            <div class="section-title">PUNTOS DE COMBATE</div>
-            <div class="section-content combat-calc">
-                <div class="combat-row">
-                    <strong>TC</strong> = Atrib.
-                    <input type="number" data-field="tcAtrib"> +
-                    TC Arma <input type="number" data-field="tcArma"> +
-                    TC Escudo <input type="number" data-field="tcEscudo"> =
-                    <input type="number" data-field="tcTotal" class="total-input" readonly>
+            <!-- Piernas -->
+            <div class="body-zone">
+              <div class="zone-header">
+                <span class="zone-num">2</span>
+                <span class="zone-name">Piernas</span>
+                <span class="zone-dmg">(Daño +0)</span>
+              </div>
+              <div class="zone-armor">
+                <div class="armor-item">
+                  <input type="checkbox" id="grebas" data-field="grebas" />
+                  <label for="grebas"
+                    >Grebas <span class="armor-stats">(Daño -1)</span></label
+                  >
                 </div>
-                <div class="combat-row">
-                    <strong>DAÑO</strong> = FUE
-                    <input type="number" data-field="danoFue"> +
-                    Daño Arma <input type="number" data-field="danoArma"> =
-                    <input type="number" data-field="danoTotal" class="total-input" readonly>
-                </div>
-                <p class="combat-note">
-                    <strong>Crítico:</strong> víctima no TC y destruida protección de localización (o escudo); si no tiene, +5 al daño<br>
-                    <strong>Pifia:</strong> se omite el dado, no aplica TC y se anula cualquier protección
-                </p>
+              </div>
             </div>
-        </section>
 
-        <!-- Penalizaciones/Bonificaciones -->
-        <section class="section">
-            <div class="section-title">PENALIZACIONES / BONIFICACIONES</div>
-            <div class="section-content">
-                <textarea class="notes-area" data-field="penalizaciones" rows="3" placeholder="Escribe tus penalizaciones y bonificaciones aquí..."></textarea>
+            <!-- Brazos -->
+            <div class="body-zone">
+              <div class="zone-header">
+                <span class="zone-num">1</span>
+                <span class="zone-name">Brazos</span>
+                <span class="zone-dmg">(Daño +0)</span>
+              </div>
+              <div class="zone-armor">
+                <div class="armor-item">
+                  <input type="checkbox" id="brazales" data-field="brazales" />
+                  <label for="brazales"
+                    >Brazales <span class="armor-stats">(Daño -1)</span></label
+                  >
+                </div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Enemigos -->
-        <section class="section">
-            <div class="section-title">ENEMIGOS</div>
-            <div class="section-content enemies-list">
-                <div class="enemy-row enemy-header-row">
-                    <div></div>
-                    <div class="enemy-header">Nombre</div>
-                    <div class="enemy-header">Vida</div>
-                    <div class="enemy-header">Modificadores</div>
-                </div>
-                <div id="enemiesList">
-                    <!-- Generated by JS -->
-                </div>
+      <!-- Armas -->
+      <section class="section">
+        <div class="section-title">ARMAS</div>
+        <div class="section-content">
+          <div class="weapons-grid">
+            <div class="weapon-category">
+              <h4>Mano dominante</h4>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="sinArmas" />
+                <label
+                  >Sin armas<span class="weapon-stats"
+                    >CON; TC +0; Daño +1</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="cuchillo" />
+                <label
+                  >Cuchillo<span class="weapon-stats"
+                    >AGI; TC +2; Daño +4</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="daga" />
+                <label
+                  >Daga<span class="weapon-stats"
+                    >AGI; TC +3; Daño +4</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="espadaCorta" />
+                <label
+                  >Espada corta / Maza<span class="weapon-stats"
+                    >DES; TC +3; Daño +5</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="espada" />
+                <label
+                  >Espada / Cimitarra<span class="weapon-stats"
+                    >DES; TC +3; Daño +6</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="hacha" />
+                <label
+                  >Hacha<span class="weapon-stats"
+                    >DES; TC +2; Daño +6</span
+                  ></label
+                >
+              </div>
             </div>
-        </section>
+            <div class="weapon-category">
+              <h4>Ambas manos</h4>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="espadon" />
+                <label
+                  >Espadón<span class="weapon-stats"
+                    >FUE; TC +2; Daño +8</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="hachaDoble" />
+                <label
+                  >Hacha doble filo<span class="weapon-stats"
+                    >FUE; TC +2; Daño +8</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="weapon-category">
+              <h4>Mano no dominante</h4>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="escudoLigero" />
+                <label
+                  >Escudo ligero<span class="weapon-stats"
+                    >TC -1; Localiz. -2</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="escudoPesado" />
+                <label
+                  >Escudo pesado<span class="weapon-stats"
+                    >TC -2; Localiz. -3</span
+                  ></label
+                >
+              </div>
+              <div class="weapon-item">
+                <input type="checkbox" data-field="antorcha" />
+                <label>Antorcha</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Puntos de Combate -->
+      <section class="section">
+        <div class="section-title">PUNTOS DE COMBATE</div>
+        <div class="section-content combat-calc">
+          <div class="combat-row">
+            <strong>TC</strong> = Atrib.
+            <input type="number" data-field="tcAtrib" /> + TC Arma
+            <input type="number" data-field="tcArma" /> + TC Escudo
+            <input type="number" data-field="tcEscudo" /> =
+            <input
+              type="number"
+              data-field="tcTotal"
+              class="total-input"
+              readonly
+            />
+          </div>
+          <div class="combat-row">
+            <strong>DAÑO</strong> = FUE
+            <input type="number" data-field="danoFue" /> + Daño Arma
+            <input type="number" data-field="danoArma" /> =
+            <input
+              type="number"
+              data-field="danoTotal"
+              class="total-input"
+              readonly
+            />
+          </div>
+          <p class="combat-note">
+            <strong>Crítico:</strong> víctima no TC y destruida protección de
+            localización (o escudo); si no tiene, +5 al daño<br />
+            <strong>Pifia:</strong> se omite el dado, no aplica TC y se anula
+            cualquier protección
+          </p>
+        </div>
+      </section>
+
+      <!-- Penalizaciones/Bonificaciones -->
+      <section class="section">
+        <div class="section-title">PENALIZACIONES / BONIFICACIONES</div>
+        <div class="section-content">
+          <textarea
+            class="notes-area"
+            data-field="penalizaciones"
+            rows="3"
+            placeholder="Escribe tus penalizaciones y bonificaciones aquí..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Enemigos -->
+      <section class="section">
+        <div class="section-title">ENEMIGOS</div>
+        <div class="section-content enemies-list">
+          <div class="enemy-row enemy-header-row">
+            <div></div>
+            <div class="enemy-header">Nombre</div>
+            <div class="enemy-header">Vida</div>
+            <div class="enemy-header">Modificadores</div>
+          </div>
+          <div id="enemiesList">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- TAB: Hechizos -->
     <div id="hechizos" class="tab-content">
-        <section class="section">
-            <div class="section-title">HECHIZOS</div>
-            <div class="section-content">
-                <div class="spells-list" id="spellsList">
-                    <!-- Generated by JS -->
-                </div>
-            </div>
-        </section>
+      <section class="section">
+        <div class="section-title">HECHIZOS</div>
+        <div class="section-content">
+          <div class="spells-list" id="spellsList">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- TAB: Inventario -->
     <div id="inventario" class="tab-content">
-        <!-- Mochila -->
-        <section class="section">
-            <div class="section-title">MOCHILA <small style="font-weight: normal;">(máx. 12 espacios)</small></div>
-            <div class="section-content">
-                <div class="inventory-grid" id="backpackGrid">
-                    <!-- Generated by JS -->
-                </div>
-            </div>
-        </section>
+      <!-- Mochila -->
+      <section class="section">
+        <div class="section-title">
+          MOCHILA <small style="font-weight: normal">(máx. 12 espacios)</small>
+        </div>
+        <div class="section-content">
+          <div class="inventory-grid" id="backpackGrid">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </section>
 
-        <!-- Monedas -->
-        <section class="section">
-            <div class="section-content coins-section">
-                <label><strong>Monedas:</strong></label>
-                <input type="number" data-field="monedas" min="0">
-                <svg class="coin-icon" viewBox="0 0 100 100">
-                    <ellipse cx="50" cy="50" rx="45" ry="45" fill="#d4a843" stroke="#8b6914" stroke-width="4"/>
-                    <ellipse cx="50" cy="50" rx="35" ry="35" fill="none" stroke="#8b6914" stroke-width="2"/>
-                    <text x="50" y="60" text-anchor="middle" font-family="MedievalSharp" font-size="30" fill="#8b6914">$</text>
-                </svg>
-            </div>
-        </section>
+      <!-- Monedas -->
+      <section class="section">
+        <div class="section-content coins-section">
+          <label><strong>Monedas:</strong></label>
+          <input type="number" data-field="monedas" min="0" />
+          <svg class="coin-icon" viewBox="0 0 100 100">
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="45"
+              ry="45"
+              fill="#d4a843"
+              stroke="#8b6914"
+              stroke-width="4"
+            />
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="35"
+              ry="35"
+              fill="none"
+              stroke="#8b6914"
+              stroke-width="2"
+            />
+            <text
+              x="50"
+              y="60"
+              text-anchor="middle"
+              font-family="MedievalSharp"
+              font-size="30"
+              fill="#8b6914"
+            >
+              $
+            </text>
+          </svg>
+        </div>
+      </section>
 
-        <!-- Baúl -->
-        <section class="section">
-            <div class="section-title">BAÚL</div>
-            <div class="section-content">
-                <textarea class="notes-area" data-field="baul" rows="5" placeholder="Objetos guardados en tu baúl..."></textarea>
-            </div>
-        </section>
+      <!-- Baúl -->
+      <section class="section">
+        <div class="section-title">BAÚL</div>
+        <div class="section-content">
+          <textarea
+            class="notes-area"
+            data-field="baul"
+            rows="5"
+            placeholder="Objetos guardados en tu baúl..."
+          ></textarea>
+        </div>
+      </section>
     </div>
 
     <!-- TAB: Extra -->
     <div id="extra" class="tab-content">
-        <section class="section">
-            <div class="section-content">
-                <div class="exp-grid" id="expGrid">
-                    <!-- Generated by JS -->
-                </div>
-            </div>
-        </section>
+      <section class="section">
+        <div class="section-content">
+          <div class="exp-grid" id="expGrid">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </section>
 
-        <!-- Notas -->
-        <section class="section">
-            <div class="section-title">NOTAS</div>
-            <div class="section-content">
-                <textarea class="notes-area" data-field="notas" rows="6" placeholder="Tus notas de aventura..."></textarea>
-            </div>
-        </section>
+      <!-- Notas -->
+      <section class="section">
+        <div class="section-title">NOTAS</div>
+        <div class="section-content">
+          <textarea
+            class="notes-area"
+            data-field="notas"
+            rows="6"
+            placeholder="Tus notas de aventura..."
+          ></textarea>
+        </div>
+      </section>
     </div>
 
     <!-- Toast notification -->
     <div id="toast" class="toast"></div>
 
     <script src="app.js"></script>
-</body>
+  </body>
 </html>

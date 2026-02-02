@@ -135,28 +135,79 @@ label {
 
 /* Top bar with stats */
 .top-bar {
-    display: flex;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
     margin-bottom: 1rem;
 }
 
 .stat-pair {
     display: flex;
-    gap: 0.25rem;
+    flex-direction: column;
+    gap: 0.3rem;
     align-items: center;
-    padding: 0.4rem 0.6rem;
+    justify-content: center;
+    padding: 0.5rem;
     background: var(--parchment-dark);
     border: 2px solid var(--ink);
+}
+
+.stat-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.stat-max {
+    font-weight: normal;
+    color: var(--ink-light);
+}
+
+.stat-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.stat-inputs input {
+    width: 40px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 1px solid var(--ink);
+    background: var(--parchment);
+    padding: 0.2rem;
+}
+
+.stat-inputs input:last-of-type {
+    background: var(--ink);
+    color: var(--parchment);
+}
+
+.stat-inputs input.over-max {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: #fff0f0;
+}
+
+.stat-inputs input:last-of-type.over-max {
+    background: var(--accent);
+    color: var(--parchment);
+}
+
+.stat-separator {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink-light);
 }
 
 /* Dice roller */
 .dice-roller {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.2rem;
     padding: 0.4rem 0.6rem;
     background: var(--parchment-dark);
     border: 2px solid var(--ink);
@@ -205,12 +256,13 @@ label {
 }
 
 .dice-history {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--ink-light);
     display: flex;
     gap: 0.25rem;
-    border-left: 1px solid var(--ink-light);
-    padding-left: 0.5rem;
+    border-top: 1px solid var(--ink-light);
+    padding-top: 0.25rem;
+    margin-top: 0.1rem;
 }
 
 .dice-history:empty {
@@ -219,7 +271,7 @@ label {
 
 .dice-roller:hover .dice-history {
     color: var(--parchment-dark);
-    border-left-color: var(--parchment-dark);
+    border-top-color: var(--parchment-dark);
 }
 
 .dice-history span {
@@ -690,8 +742,8 @@ label {
 /* Options menu */
 .actions-menu {
     position: relative;
-    margin-left: auto;
     display: flex;
+    justify-content: center;
 }
 
 .btn-options {
@@ -704,6 +756,7 @@ label {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
 }
 
 .btn-options:hover {
@@ -716,6 +769,7 @@ label {
     position: absolute;
     top: 100%;
     right: 0;
+    left: 0;
     background: var(--parchment);
     border: 2px solid var(--ink);
     padding: 0.5rem;
@@ -814,6 +868,49 @@ label {
 
     .header h1 {
         font-size: 2.5rem;
+    }
+
+    /* Top bar in row for larger screens */
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        justify-content: flex-start;
+    }
+
+    .stat-pair {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .dice-roller {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .dice-history {
+        border-top: none;
+        border-left: 1px solid var(--ink-light);
+        padding-top: 0;
+        padding-left: 0.5rem;
+        margin-top: 0;
+    }
+
+    .dice-roller:hover .dice-history {
+        border-left-color: var(--parchment-dark);
+    }
+
+    .actions-menu {
+        margin-left: auto;
+    }
+
+    .btn-options {
+        width: auto;
+    }
+
+    .actions-dropdown {
+        left: auto;
+        right: 0;
     }
 
     .inventory-grid {
